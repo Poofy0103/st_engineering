@@ -1,0 +1,16 @@
+# StorageClass with reclaimPolicy Retain: when a PVC is deleted, the provisioned PV is *not* automatically
+# deleted or wiped — data is kept until an admin deletes the PV (or reclaims it).
+#
+# volumeBindingMode Immediate: PVC binds to a matching PV as soon as both exist (easier to debug than
+# WaitForFirstConsumer, which keeps PVC Pending until a pod that uses the volume is scheduled).
+#
+# For manual/local PVs only: pair with pv-iceberg-warehouse-local.yaml.
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: iceberg-retain
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: Immediate
+reclaimPolicy: Retain
+allowVolumeExpansion: false

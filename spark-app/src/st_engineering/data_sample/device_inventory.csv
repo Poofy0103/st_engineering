@@ -1,0 +1,4 @@
+device_id,site_id,vendor,role
+edge-r1,SITE-A,Cisco,router
+core-sw1,SITE-B,Arista,switch
+fw1,DC1,Fortinet,firewall

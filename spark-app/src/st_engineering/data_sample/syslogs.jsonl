@@ -1,0 +1,2 @@
+{"ts": "2025-01-15T08:00:01Z", "device_id": "edge-r1", "severity": 1, "message": "Link Down"}
+{"ts": "2025-01-15T08:00:05Z", "device_id": "core-sw1", "severity": 6, "message": "Config Saved"}

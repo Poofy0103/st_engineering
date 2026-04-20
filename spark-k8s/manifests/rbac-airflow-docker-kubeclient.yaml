@@ -1,0 +1,96 @@
+# Identity for Airflow running in Docker (kubeconfig token) — NOT in-cluster Airflow.
+# Apply once, then build a kubeconfig that uses this ServiceAccount token.
+#
+#   kubectl apply -f rbac-airflow-docker-kubeclient.yaml
+#   kubectl create token airflow-docker -n spark-apps --duration=8760h > /tmp/token.txt
+#   # Put server URL, CA, and token into airflow-docker/kube/config (see airflow-docker/.env.example)
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: airflow-docker
+  namespace: spark-apps
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: airflow-spark-application-manager
+  namespace: spark-apps
+rules:
+  - apiGroups:
+      - sparkoperator.k8s.io
+    resources:
+      - sparkapplications
+      - scheduledsparkapplications
+    verbs:
+      - create
+      - get
+      - list
+      - watch
+      - update
+      - patch
+      - delete
+      - deletecollection
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+      - pods/log
+      - services
+    verbs:
+      - create
+      - get
+      - list
+      - watch
+      - update
+      - patch
+      - delete
+      - deletecollection
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - create
+      - get
+      - list
+      - watch
+      - update
+      - patch
+      - delete
+      - deletecollection
+  - apiGroups:
+      - ""
+    resources:
+      - persistentvolumeclaims
+    verbs:
+      - create
+      - get
+      - list
+      - watch
+      - update
+      - patch
+      - delete
+      - deletecollection
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: airflow-docker-spark-apps
+  namespace: spark-apps
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: airflow-spark-application-manager
+subjects:
+  - kind: ServiceAccount
+    name: airflow-docker
+    namespace: spark-apps

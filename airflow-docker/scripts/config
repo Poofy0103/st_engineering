@@ -1,0 +1,99 @@
+apiVersion: v1
+clusters:
+- cluster:
+    insecure-skip-tls-verify: true
+    server: https://localhost:4443
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/dev
+- cluster:
+    insecure-skip-tls-verify: true
+    server: https://localhost:6443
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/prod
+- cluster:
+    insecure-skip-tls-verify: true
+    server: https://localhost:5443
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/staging
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJTXVWaElObFc0UXd3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpBME1UZ3hNekV6TXpOYUZ3MHpOakEwTVRVeE16RTRNek5hTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUURvVkRxaDk0dTRwaHFCZDM1ak5wb29wZUZxZlgrZVVPMkFZN1ZwcXdOb2VNUGpGdVpsUkVnSWt0TWkKaEpFZVFXc0VwbldNeDM3RlVXS3hRS2FoOEpxTDQrVzZVY01JdWM5OW45Y0ZFSzJheWNjdWNWdk0xR1FrZVgvWAoxZFM5TnY0TGhadFBzSXZxd1gybG04bVBjZlhaMkYyVk02NFNmL3NtTUVyRHV5NHVOL1RSRTJHYnlxcE94TUJCCjg4QlB4RGNpa01xSS95Z25YOXJ0QnJqODhPS2k4OUdTR2h0QWVBcnljejl2RUxMSjhmb1VkaVBFSXQ1VFhnSkoKeWZLc1hraXViT3BzcVJaVEo3cjVsNSsrZUJPb1B0TjZvQ1JDeU0zdEpQRS9NSXl5Rm11MEc0Z1ZZa0tHTkx4NQpRS2xuV0hSSWtTQ2VxNW16NWNXQ3dvZ2RkZW5UQWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJUT3IyU01JRmdKb3FySWxldnI0NERwZUlraDNUQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQzRWVGg0NmFNWgpaUHB0ZVlWa292UEw2bm5kOVIxekVnMTlxQ1VXTm5TQTZDVDVWQ0xNY2ViNllqY3ZwNjZuSy9ON3JBeXoyemx6ClBKUTEzWVBDQ2w2czA3dGhGQlJVTzZ2K2xkemc2TVB6bVpCTmdiNDNCSFhzRXBucEZQalp5azVsRU1TcStZQ0cKSWlaWXBuYktnK0M1RFdlaTdibVZWMmVIV3NCV1JYQXh5ZmUvVUIyV2ZnL0NQZDI5QUJFWEN4cWRRbGxqUjlFdApEMFpWMTdDTnNKN3N2RFdVajJpcUtYWHJWQjFPbmk5T0Z2Um5kOWZOd09BZXdndlp2N0RUV3RxOGpNd2VwQkxuCjFXczQ0UHk2NFFXSkd5SjlTM0kzM2JXYTdSckFtanNKMWdwL2JtMW9HVEY1ejQxcXlaczB3YSt0L29aVVVjUmoKaFZSZG05aWJiUElECi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    server: https://127.0.0.1:49420
+  name: docker-desktop
+contexts:
+- context:
+    cluster: arn:aws:eks:eu-west-1:755999982163:cluster/dev
+    user: arn:aws:eks:eu-west-1:755999982163:cluster/dev
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/dev
+- context:
+    cluster: arn:aws:eks:eu-west-1:755999982163:cluster/prod
+    user: arn:aws:eks:eu-west-1:755999982163:cluster/prod
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/prod
+- context:
+    cluster: arn:aws:eks:eu-west-1:755999982163:cluster/staging
+    user: arn:aws:eks:eu-west-1:755999982163:cluster/staging
+  name: arn:aws:eks:eu-west-1:755999982163:cluster/staging
+- context:
+    cluster: docker-desktop
+    user: docker-desktop
+  name: docker-desktop
+current-context: docker-desktop
+kind: Config
+users:
+- name: arn:aws:eks:eu-west-1:755999982163:cluster/dev
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - --region
+      - eu-west-1
+      - eks
+      - get-token
+      - --cluster-name
+      - dev
+      - --output
+      - json
+      command: aws
+      env:
+      - name: AWS_PROFILE
+        value: yum_saml
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: arn:aws:eks:eu-west-1:755999982163:cluster/prod
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - --region
+      - eu-west-1
+      - eks
+      - get-token
+      - --cluster-name
+      - prod
+      - --output
+      - json
+      command: aws
+      env:
+      - name: AWS_PROFILE
+        value: yum_saml
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: arn:aws:eks:eu-west-1:755999982163:cluster/staging
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - --region
+      - eu-west-1
+      - eks
+      - get-token
+      - --cluster-name
+      - staging
+      - --output
+      - json
+      command: aws
+      env:
+      - name: AWS_PROFILE
+        value: yum_saml
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: docker-desktop
+  user:
+    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJRXpjdlMwU2NEK3N3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpBME1UZ3hNekV6TXpOYUZ3MHlOekEwTVRneE16RTRNek5hTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFER0FoL3UKTXc1MTRnWndKcGJQbWUyK0U4Y24vVEtGRzN4alF3N0NLS1RodkMrSkFySmE1WmZwT0R1N09sanZ5ZGxiL3M5dgp1RUQzZm5abHVvekYxdFd2SkY2WGpnMDdUYkNkaCtqZmZNc1VtOTRwUGQ1bmtjSVhvTmw2Q2Y5RElZR3phQWsxCkNjYVlOdUlCc3ZVbU5aQ2F4ZTdlQnFJT0VGWlRSRS9WYUQvK3pRWCs4NW9IMnlTanNBOTRxVDJoa1JMYks5QVQKaVNHNEdHcXJoK2VEaXRlUitCM21HZG54K2x2MUljcUFOaVlXTktnMVJ2bFZFeFR4aEJpZVpJNFJSYzF0WFhwTwpZOC9UNjlKZXhNR1NZTExsaWxyYlloZGNUaCtNbEIwWURSTlZyMkpPUFM4Rlh3eDMwa0NKLzd4WnJTN09VNnpnCnFWMExVUzN4c3NZNzF1bEhBZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRk02dlpJd2dXQW1pcXNpVgo2K3ZqZ09sNGlTSGRNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUNaK1BhNmNKa1hLV2dLWk02cGF0L3REejFaCkV5eUVLWGw5NmdWeWROSFRkWStBWHNGQ1VRbEZFNHhzVUV6QUFGaDQ4NWo2VmNCUzBhM0hNSC81aUxyS0hhYWkKdkVDY2FHeVkxaXdTWk5BZVdSVjlMeGJ2V3R5SWVlSXUwQlEyTEQyMjRzNWdDREF6LzZWcGo1cEdtWW1yRmZvdQpXOU0xVDVuYyt3VFBPSjNiZUhMZTJSOEdsL1A5SzhkVzJNSHl4REZDRnp5L0JIVytYM1NlRmJuR0YxVnZsbWRSCjFkRVdMTys3L2NTR0JYUHZCNzNUSE5ZMXdLMTY0RmkwTWlBQndBcUVsUXd1WWc3dkRqOTIzTVBZNzFJdG5kb0cKTjdsWG9yR3A0REVUb0E4UzhaeFFOSXVXc3hpN29CMXR3ZDFtcDBsaHhjUk0yYjFjbkd6SDZ2YTJScU8rCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb2dJQkFBS0NBUUVBeGdJZjdqTU9kZUlHY0NhV3o1bnR2aFBISi8weWhSdDhZME1Pd2lpazRid3ZpUUt5Cld1V1g2VGc3dXpwWTc4blpXLzdQYjdoQTkzNTJaYnFNeGRiVnJ5UmVsNDROTzAyd25ZZm8zM3pMRkp2ZUtUM2UKWjVIQ0Y2RFplZ24vUXlHQnMyZ0pOUW5HbURiaUFiTDFKaldRbXNYdTNnYWlEaEJXVTBSUDFXZy8vczBGL3ZPYQpCOXNrbzdBUGVLazlvWkVTMnl2UUU0a2h1QmhxcTRmbmc0clhrZmdkNWhuWjhmcGI5U0hLZ0RZbUZqU29OVWI1ClZSTVU4WVFZbm1TT0VVWE5iVjE2VG1QUDArdlNYc1RCa21DeTVZcGEyMklYWEU0ZmpKUWRHQTBUVmE5aVRqMHYKQlY4TWQ5SkFpZis4V2EwdXpsT3M0S2xkQzFFdDhiTEdPOWJwUndJREFRQUJBb0lCQUFNNXFxSjdJMnVwSkZpMApVRFdPZU5CbFN4T3NMS1A5YUIvSHlsaEFTRHRERVBVbTNaZmNjSWFFZTNpWHdUWWFzQmN2QmRyNGdkcG1MWENICnd0NUFHeGZ3dkRlMHdTTnJwd3BSMmVtMkF5clJSU09mMWQwVEF6bldUV1NQQUNEc1RVd0tVRWdVWWk4OWlaM2sKZDlqSSs1T0IwTnU5K09ySXVsYzk0QjBHUnpDVHgvMTFVeHk3azZlaHR6Nng4VWd6cTQ5RHN6UmI4VnphejU2QgoyWUZVZ1krZTdjeGo0NE9ja2xYL2k3dy9NOEhhSE91dDhqVHo0MGhGQjhiRGRLajJZZU5NcE9GOU5xdExCRzhnClRwUTNMTjZQekJVQlNmbnVGMTJRRHZtV05pQzZCMlRNeTBRR3dXTWx0UEJXcERxUGNiMkttb214VmZ0T2dpL1cKakNRc1gwVUNnWUVBOWxJdjhxZXdYOXcwSExzaTR3NEd4dVVtSGVUSWd2MXlrdHU0ZVRibHcwNXQ0NFo4SHBFNwpSazFjUmFnNm5BU2pvbktvVi9jckEwUTNLS2p3b2tYQU4xS052NkJsSDNiMzVqNWU1b0ZtTGIwTDRmL3hlZkpwCmJLeGs5VDNzSnAxMk9QTVJiUGNZZXNHWGxKRWNDa3pEMFA3WXVaV0F4eHdteXYrTzdUQjFaQk1DZ1lFQXpjbnkKS1JtOG1ncm5EZHhMdWFDZkdRUTZsUWY4d29KOWNOc1d4YXNDSnc4Ri9aL1hUMWVjN0lLL3RSaUIxVnRYQ3RpWQpMc0s1bStRa2hKSjVkSUlDVXlkR0owaHBYaHNVWE0zWU1uai9EbVRqQ2YzRG1EU0UwcDBzdjU1ZTNXTHVxN3hBCkFhWXhJR3gyMkJZL1NhNzd3b2tEUTh5d0NickUwOUNDbENwUVJIMENnWUFuelhRT0ErYk9OcWo5RTRnNXBHU1gKOHlOTHBWSjVTRGNoWC92WktuUEtNWHcwVGVEMGw0YzZmdm13RDlVWXJPODhLc2JsSC8yRlU1cU9LVzVvNmxoNwpHQTNycnlGb0NqTllzeTltay9aTTRjVnZ5WW5kcUx3OFlVY1hFZUI5Qk9pN254dHJ2aW5vZkN2Z1IrcCtCNVdFCnlnbC9RNWRCbFZ6M1pJQlY5NFNnblFLQmdBWEg0MzZXRTM4OFNTdFJnZXNRQVFnaDMwZHFkd1k3eGl4U2F6eFkKUm5JMGNOV2tGTmRNdmNMREZZR1AwNjNicUFGTS9sRnA5TzdWSk5WNGkrTGkrQSsvN2ErUzBDcnRsYy9abEhZdQpnZk8wajlBckNjQ1AwUjlkZlBGUkVKY2xmVkRqcytTWDk0OVNuTEFMUi9IWThZZVFjOEFHMHZjakFQNTJRQVRMCmYzKzlBb0dBV3VKYTdxV0Z2SGNRaXRyUTBZY1hxTzBRUHBja1lwUUw3VXlLelpCTEJ3Q0JlSDBnMTJhT29LTWQKd25HMHAvdnRQV284RkVabkNheitPWDBybG1Oa3RxeEhhRDliZzZHVVByZmI4YnBEL1hibG9kZUI5Z2Mwc0hqegpYNmdoY2pZZXcrR0JFR1E1MnVzOE1xVDdSeFFHa0dubURHOGIyUGY4WVZ6T2ZXc01wWDQ9Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==

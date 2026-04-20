@@ -1,0 +1,17 @@
+# Optional: cap total CPU/memory in spark-apps so dynamically scaled executors cannot exhaust the cluster.
+# Tune hard limits to your node capacity and Airflow concurrency.
+#
+#   kubectl apply -f resourcequota-spark-apps.yaml
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: spark-apps-compute
+  namespace: spark-apps
+spec:
+  hard:
+    requests.cpu: "32"
+    limits.cpu: "64"
+    requests.memory: 128Gi
+    limits.memory: 256Gi
+    pods: "200"

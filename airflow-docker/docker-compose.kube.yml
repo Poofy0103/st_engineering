@@ -1,0 +1,31 @@
+# Merge when mounting a real kubeconfig file (Spark / Kubernetes operators).
+# KUBECONFIG env makes kubernetes-python load credentials (avoids system:anonymous if the hook path fails).
+#   export KUBECONFIG_MOUNT=$HOME/.kube/config
+#   docker compose -f docker-compose.yml -f docker-compose.kube.yml up -d
+# Or use ./deploy.sh (loads .env and merges this file when KUBECONFIG_MOUNT is set).
+
+x-kube-env: &kube-env
+  environment:
+    KUBECONFIG: /opt/airflow/.kube/config
+
+services:
+  airflow-init:
+    <<: *kube-env
+    volumes:
+      - ${KUBECONFIG_MOUNT:?Set KUBECONFIG_MOUNT to the host path of your kubeconfig file}:/opt/airflow/.kube/config:ro
+  airflow-apiserver:
+    <<: *kube-env
+    volumes:
+      - ${KUBECONFIG_MOUNT:?Set KUBECONFIG_MOUNT to the host path of your kubeconfig file}:/opt/airflow/.kube/config:ro
+  airflow-scheduler:
+    <<: *kube-env
+    volumes:
+      - ${KUBECONFIG_MOUNT:?Set KUBECONFIG_MOUNT to the host path of your kubeconfig file}:/opt/airflow/.kube/config:ro
+  airflow-dag-processor:
+    <<: *kube-env
+    volumes:
+      - ${KUBECONFIG_MOUNT:?Set KUBECONFIG_MOUNT to the host path of your kubeconfig file}:/opt/airflow/.kube/config:ro
+  airflow-triggerer:
+    <<: *kube-env
+    volumes:
+      - ${KUBECONFIG_MOUNT:?Set KUBECONFIG_MOUNT to the host path of your kubeconfig file}:/opt/airflow/.kube/config:ro

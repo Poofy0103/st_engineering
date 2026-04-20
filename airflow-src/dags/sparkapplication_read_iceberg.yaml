@@ -1,0 +1,94 @@
+# Warehouse: PVC `iceberg-warehouse` in `spark-apps` (see spark-k8s/manifests/). Retain policy keeps data
+# after PVC release — apply storageclass + (local) pv + pvc before this SparkApplication.
+#
+# Iceberg runs as user spark (185). New PVC mounts are often root-owned; fsGroup alone may not allow writes.
+# initContainers reuse the Spark job image (not busybox) so Docker Hub pulls cannot block the driver pod.
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: read_iceberg
+  namespace: spark-apps
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: st-engineering-spark-read_iceberg:0.1.0
+  imagePullPolicy: Always
+  mainApplicationFile: local:///opt/spark/work-dir/driver.py
+  arguments:
+    - "--env"
+    - "dev"
+  sparkVersion: "3.5.4"
+  sparkConf:
+    spark.kubernetes.namespace: "spark-apps"
+    spark.kubernetes.authenticate.driver.serviceAccountName: "airflow-docker"
+    spark.kubernetes.authenticate.executor.serviceAccountName: "airflow-docker"
+    spark.dynamicAllocation.enabled: "true"
+    spark.dynamicAllocation.minExecutors: "1"
+    spark.dynamicAllocation.maxExecutors: "4"
+    spark.dynamicAllocation.shuffleTracking.enabled: "true"
+  volumes:
+    - name: iceberg-warehouse
+      persistentVolumeClaim:
+        claimName: iceberg-warehouse
+  driver:
+    podSecurityContext:
+      fsGroup: 185
+      fsGroupChangePolicy: OnRootMismatch
+    initContainers:
+      - name: iceberg-warehouse-perms
+        image: st-engineering-spark-read_iceberg:0.1.0
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+        command:
+          - /bin/sh
+          - -c
+          - |
+            mkdir -p /tmp/iceberg/warehouse
+            chown -R 185:185 /tmp/iceberg/warehouse
+            chmod -R u+rwX,g+rwX /tmp/iceberg/warehouse
+        volumeMounts:
+          - name: iceberg-warehouse
+            mountPath: /tmp/iceberg/warehouse
+    cores: 1
+    memory: 512m
+    serviceAccount: airflow-docker
+    volumeMounts:
+      - name: iceberg-warehouse
+        mountPath: /tmp/iceberg/warehouse
+    env:
+      - name: ICEBERG_WAREHOUSE_BASE
+        value: "/tmp/iceberg/warehouse"
+  executor:
+    serviceAccount: airflow-docker
+    podSecurityContext:
+      fsGroup: 185
+      fsGroupChangePolicy: OnRootMismatch
+    initContainers:
+      - name: iceberg-warehouse-perms
+        image: st-engineering-spark-read_iceberg:0.1.0
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+        command:
+          - /bin/sh
+          - -c
+          - |
+            mkdir -p /tmp/iceberg/warehouse
+            chown -R 185:185 /tmp/iceberg/warehouse
+            chmod -R u+rwX,g+rwX /tmp/iceberg/warehouse
+        volumeMounts:
+          - name: iceberg-warehouse
+            mountPath: /tmp/iceberg/warehouse
+    cores: 1
+    memory: 512m
+    instances: 3
+    volumeMounts:
+      - name: iceberg-warehouse
+        mountPath: /tmp/iceberg/warehouse
+    env:
+      - name: ICEBERG_WAREHOUSE_BASE
+        value: "/tmp/iceberg/warehouse"

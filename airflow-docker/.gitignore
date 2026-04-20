@@ -1,0 +1,7 @@
+.env
+kube/config
+kube/*.key
+kube/*.pem
+logs/
+__pycache__/
+*.pyc

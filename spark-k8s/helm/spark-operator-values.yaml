@@ -1,0 +1,18 @@
+# Kubeflow Spark Operator — https://github.com/kubeflow/spark-operator
+# Install: see ../install.sh
+#
+# Watch namespaces where SparkApplication CRs run (must exist before / with install).
+spark:
+  jobNamespaces:
+    - spark-apps
+
+webhook:
+  enable: true
+
+# Lower concurrency uses less memory on small local clusters (Docker Desktop / kind).
+controller:
+  workers: 4
+
+# Safer first install / upgrades that install CRDs (Helm hook).
+hook:
+  upgradeCrd: true

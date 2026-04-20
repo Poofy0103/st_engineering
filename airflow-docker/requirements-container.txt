@@ -1,0 +1,9 @@
+# Installed into the Airflow image at build time (pip -r).
+# Base image already includes apache-airflow; add providers/tools here as needed.
+#
+# Spark / Kubernetes operators (DAGs using SparkKubernetesOperator, KubernetesPodOperator)
+apache-airflow-providers-cncf-kubernetes>=10.0.0
+apache-airflow-providers-cncf-kubernetes>=10.15.0
+
+# Example:
+# apache-airflow-providers-postgres>=6.0.0

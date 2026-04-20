@@ -1,0 +1,21 @@
+{
+  "name": "Airflow 3.2 (custom image + Python)",
+  "build": {
+    "dockerfile": "../airflow-docker/Dockerfile",
+    "context": "..",
+    "args": {
+      "AIRFLOW_BASE_IMAGE": "apache/airflow:3.2.0"
+    }
+  },
+  "remoteUser": "airflow",
+  "workspaceFolder": "/home/airflow/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/airflow/workspace,type=bind",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.vscode-pylance"],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  }
+}
